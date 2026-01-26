@@ -1,28 +1,28 @@
 fileFormatVersion: 2
-guid: dd470e761fc26854d8c6bc785ba1ce6d
+guid: be5cac491f2f45d4581f8375fad43ec2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5689790770665476428
-    second: RolandWhite_0
+      213: -723565807989138801
+    second: roland_logo_ui_0
   - first:
-      213: -2296529863669294707
-    second: RolandWhite_1
+      213: 1343376943122962520
+    second: roland_logo_ui_1
   - first:
-      213: 4503532702231307749
-    second: RolandWhite_2
+      213: 6099087534879527202
+    second: roland_logo_ui_2
   - first:
-      213: -230016341007263960
-    second: RolandWhite_3
+      213: -3835942210406969100
+    second: roland_logo_ui_3
   - first:
-      213: 5751015154262937
-    second: RolandWhite_4
+      213: 7547243764731006602
+    second: roland_logo_ui_4
   - first:
-      213: -2291500842833266761
-    second: RolandWhite_5
+      213: -1362103258312732736
+    second: roland_logo_ui_5
   - first:
-      213: -4110340998820830876
-    second: RolandWhite_6
+      213: 2407443338603528374
+    second: roland_logo_ui_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -114,17 +114,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RolandWhite_0
+      name: roland_logo_ui_0
       rect:
         serializedVersion: 2
-        x: 50
-        y: 443
-        width: 269
-        height: 141
+        x: 0
+        y: 3
+        width: 267
+        height: 139
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -133,42 +146,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4be203c907dc901b0800000000000000
-      internalID: -5689790770665476428
+      spriteID: f8a50333bb065f5f0800000000000000
+      internalID: -723565807989138801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RolandWhite_1
+      name: roland_logo_ui_1
       rect:
         serializedVersion: 2
-        x: 330
-        y: 443
-        width: 129
-        height: 141
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d895aeba1461120e0800000000000000
-      internalID: -2296529863669294707
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RolandWhite_2
-      rect:
-        serializedVersion: 2
-        x: 457
-        y: 440
+        x: 280
+        y: 3
         width: 127
-        height: 108
+        height: 139
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,20 +168,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e52ad6c123cf7e30800000000000000
-      internalID: 4503532702231307749
+      spriteID: 8585b465632a4a210800000000000000
+      internalID: 1343376943122962520
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RolandWhite_3
+      name: roland_logo_ui_2
       rect:
         serializedVersion: 2
-        x: 589
-        y: 443
-        width: 29
-        height: 141
+        x: 407
+        y: 0
+        width: 125
+        height: 107
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -199,20 +190,64 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8271ab54b51deccf0800000000000000
-      internalID: -230016341007263960
+      spriteID: 221d1827ccf44a450800000000000000
+      internalID: 6099087534879527202
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RolandWhite_4
+      name: roland_logo_ui_3
       rect:
         serializedVersion: 2
-        x: 625
-        y: 440
+        x: 539
+        y: 3
+        width: 27
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f014c122eef3cac0800000000000000
+      internalID: -3835942210406969100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roland_logo_ui_4
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 0
+        width: 105
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ec21e87323db860800000000000000
+      internalID: 7547243764731006602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roland_logo_ui_5
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 3
         width: 106
-        height: 108
+        height: 104
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -221,20 +256,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9932e5f848e641000800000000000000
-      internalID: 5751015154262937
+      spriteID: 0cf0ed4ad46d81de0800000000000000
+      internalID: -1362103258312732736
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RolandWhite_5
+      name: roland_logo_ui_6
       rect:
         serializedVersion: 2
-        x: 742
-        y: 443
-        width: 107
-        height: 105
+        x: 806
+        y: 0
+        width: 116
+        height: 142
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,30 +278,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7b73a64df14f230e0800000000000000
-      internalID: -2291500842833266761
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: RolandWhite_6
-      rect:
-        serializedVersion: 2
-        x: 856
-        y: 440
-        width: 118
-        height: 144
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4616f8b93a225f6c0800000000000000
-      internalID: -4110340998820830876
+      spriteID: 6b0085616f4f86120800000000000000
+      internalID: 2407443338603528374
       vertices: []
       indices: 
       edges: []
@@ -285,13 +298,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      RolandWhite_0: -5689790770665476428
-      RolandWhite_1: -2296529863669294707
-      RolandWhite_2: 4503532702231307749
-      RolandWhite_3: -230016341007263960
-      RolandWhite_4: 5751015154262937
-      RolandWhite_5: -2291500842833266761
-      RolandWhite_6: -4110340998820830876
+      roland_logo_ui_0: -723565807989138801
+      roland_logo_ui_1: 1343376943122962520
+      roland_logo_ui_2: 6099087534879527202
+      roland_logo_ui_3: -3835942210406969100
+      roland_logo_ui_4: 7547243764731006602
+      roland_logo_ui_5: -1362103258312732736
+      roland_logo_ui_6: 2407443338603528374
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
