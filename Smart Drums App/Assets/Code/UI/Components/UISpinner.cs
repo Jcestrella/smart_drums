@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class UISpinner : MonoBehaviour
 {
     [SerializeField] float speed = 180f;
 

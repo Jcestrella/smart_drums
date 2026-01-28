@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 00e13d7566b594f94a06b5d7b34921ac
+guid: 86bd5af966f55324ea37542a87a5b9cd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -183411688823155006
-    second: RolandWhiteWBackground_0
+      213: 259567921307192871
+    second: Oval_T3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RolandWhiteWBackground_0
+      name: Oval_T3_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1024
-        height: 1024
+        width: 108
+        height: 107
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2c69a007a04647df0800000000000000
-      internalID: -183411688823155006
+      spriteID: 72e0a9036ab2a9300800000000000000
+      internalID: 259567921307192871
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      RolandWhiteWBackground_0: -183411688823155006
+      Oval_T3_0: 259567921307192871
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
