@@ -9,7 +9,7 @@ using UnityEngine.Diagnostics;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
 
-public class MIDIdevicesManager : MonoBehaviour
+public class MidiDeviceManager : MonoBehaviour
 {
     #region Exposed attributes
     [SerializeField] bool _useCallback = false;
