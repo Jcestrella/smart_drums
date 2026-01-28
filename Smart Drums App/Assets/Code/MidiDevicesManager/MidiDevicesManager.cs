@@ -9,12 +9,12 @@ using UnityEngine.Diagnostics;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
 
-public class MIDIdeviceManager : MonoBehaviour
+public class MIDIdevicesManager : MonoBehaviour
 {
     #region Exposed attributes
     [SerializeField] bool _useCallback = false;
-    [SerializeField] public TMP_Text portInfo;
-    [SerializeField] public TMP_Text lastNote;
+    [SerializeField] public TMP_Text PortInfo;
+    [SerializeField] public TMP_Text LastNote;
     #endregion
 
     MidiIn _probe;
@@ -55,7 +55,7 @@ public class MIDIdeviceManager : MonoBehaviour
                 {
                     string msg = $"Device disconnected: {activePort.name}";
                     AddLog(msg);
-                    if (portInfo) portInfo.text = msg;
+                    if (PortInfo) PortInfo.text = msg;
                 }
             }
             CloseAllPorts();
@@ -63,7 +63,7 @@ public class MIDIdeviceManager : MonoBehaviour
         }
 
         if (!_useCallback)
-            foreach (var p in _ports) PollPort(p.dev, p.name);
+            foreach (var p in _ports) PollPort(p.device, p.name);
     }
 
     #region MIDI message callback
@@ -71,22 +71,22 @@ public class MIDIdeviceManager : MonoBehaviour
     {
         var status = (byte)(msg[0] >> 4);
         var channel = (byte)(msg[0] & 0xf);
-        var d1 = msg.Length > 1 ? msg[1] : 0;
-        var d2 = msg.Length > 2 ? msg[2] : 0;
+        var note = msg.Length > 1 ? msg[1] : 0;
+        var value = msg.Length > 2 ? msg[2] : 0;
 
         var text = status switch
         {
-            0x8 => $"Note-Off {d1}",
-            0x9 => msg[2] > 0 ? $"Note-On {d1} ({d2})" : $"Note-Off {d1}",
-            0xa => $"Aftertouch {d1} ({d2})",
-            0xb => $"CC {d1} ({d2})",
-            0xe => $"Pitch-Bend {(d2 * 128 + d1) / 16383.0f}",
+            0x8 => $"Note-Off {note}",
+            0x9 => msg[2] > 0 ? $"Note-On {note} ({value})" : $"Note-Off {note}",
+            0xa => $"Aftertouch {note} ({value})",
+            0xb => $"CC {note} ({value})",
+            0xe => $"Pitch-Bend {(value * 128 + note) / 16383.0f}",
             _ => null
         };
 
         if (text != null) AddLog($"{name} ch:{channel} {text}");
-        if (lastNote){
-            lastNote.text = $"{name} ch:{channel} {text}";
+        if (LastNote){
+            LastNote.text = $"{name} ch:{channel} {text}";
         }
     }
     #endregion
@@ -108,7 +108,7 @@ public class MIDIdeviceManager : MonoBehaviour
 
     #region MIDI port open/close
 
-    List<(MidiIn dev, string name)> _ports = new List<(MidiIn, string)>();
+    List<(MidiIn device, string name)> _ports = new List<(MidiIn, string)>();
 
     void OpenAvailablePorts()
     {
@@ -129,16 +129,16 @@ public class MIDIdeviceManager : MonoBehaviour
 
             _ports.Add((dev, name));
             AddLog($"Port opened: {name}");
-            if (portInfo)
+            if (PortInfo)
             {
-                portInfo.text = $"Port opened: {name}";
+                PortInfo.text = $"Port opened: {name}";
             }
         }
     }
 
     void CloseAllPorts()
     {
-        foreach (var p in _ports) p.dev?.Dispose();
+        foreach (var p in _ports) p.device?.Dispose();
         _ports.Clear();
     }
 
