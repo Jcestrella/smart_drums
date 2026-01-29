@@ -9,6 +9,7 @@ public class LoginScreenView : UIScreen
 
     public override void Show()
     {
+        ScreenOrientationHelper.AllowAll();
         gameObject.SetActive(true);
         StartCoroutine(FadeIn());
     }

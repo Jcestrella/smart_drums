@@ -8,6 +8,8 @@ public class SplashScreenView : MonoBehaviour
 
     void OnEnable()
     {
+        ScreenOrientationHelper.AllowAll();
+        
         StartCoroutine(SplashRoutine());
     }
 
