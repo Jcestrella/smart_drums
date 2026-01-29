@@ -15,6 +15,7 @@ public class MidiDeviceManager : MonoBehaviour
     [SerializeField] bool _useCallback = false;
     [SerializeField] public TMP_Text PortInfo;
     [SerializeField] public TMP_Text LastNote;
+    [SerializeField] public GameObject ConnectivityIndicator;
     #endregion
 
     MidiIn _probe;
@@ -42,8 +43,11 @@ public class MidiDeviceManager : MonoBehaviour
 
     void Update(){
         int currentSystemCount = _probe.PortCount;
-
-        if (_ports.Count != currentSystemCount){
+        if(ConnectivityIndicator){
+            ConnectivityIndicator.SetActive(currentSystemCount>0);
+        }
+        if (_ports.Count != currentSystemCount)
+        {
             List<string> currentOnlineDeviceNames = new List<string>();
             for (int i = 0; i < currentSystemCount; i++)
             {
