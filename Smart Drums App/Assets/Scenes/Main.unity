@@ -1952,7 +1952,7 @@ MonoBehaviour:
   _useCallback: 0
   PortInfo: {fileID: 0}
   LastNote: {fileID: 0}
-  ChargeLogo: {fileID: 443365634}
+  ConnectivityIndicator: {fileID: 443365634}
 --- !u!1 &589373909
 GameObject:
   m_ObjectHideFlags: 0
