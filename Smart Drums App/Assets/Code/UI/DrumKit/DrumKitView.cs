@@ -5,10 +5,10 @@ public class DrumKitView : MonoBehaviour
 {
     [SerializeField] private DrumPieceView piecePrefab;
 
-    private Dictionary<string, DrumPieceView> pieces =
+    private readonly Dictionary<string, DrumPieceView> _pieces =
         new Dictionary<string, DrumPieceView>();
     
-    private string selectedPieceId;
+    private string _selectedPieceId;
 
     public void Build(DrumKitLayoutSO layout)
     {
@@ -24,7 +24,7 @@ public class DrumKitView : MonoBehaviour
 
             piece.Setup(p.sprite, p.pieceId);
             
-            pieces.Add(p.pieceId, piece);
+            _pieces.Add(p.pieceId, piece);
         }
     }
     
@@ -33,7 +33,7 @@ public class DrumKitView : MonoBehaviour
     /// </summary>
     public void HitPiece(string pieceId)
     {
-        if (pieces.TryGetValue(pieceId, out var piece))
+        if (_pieces.TryGetValue(pieceId, out var piece))
         {
             piece.OnHit();
         }
@@ -48,12 +48,12 @@ public class DrumKitView : MonoBehaviour
         foreach (Transform child in transform)
             Destroy(child.gameObject);
 
-        pieces.Clear();
+        _pieces.Clear();
     }
     
     public void ResetAll()
     {
-        foreach (var piece in pieces.Values)
+        foreach (var piece in _pieces.Values)
         {
             piece.ResetMapping();
         }

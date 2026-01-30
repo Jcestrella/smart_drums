@@ -3,9 +3,9 @@ using System.Collections;
 
 public class LoginScreenView : UIScreen
 {
-    [SerializeField] CanvasGroup contentGroup;
-    [SerializeField] float FadeOutDuration = 0.25f;
-    [SerializeField] float FadeInDuration = 0.35f;
+    [SerializeField] private CanvasGroup contentGroup;
+    [SerializeField] private float fadeOutDuration = 0.25f;
+    [SerializeField] private float fadeInDuration = 0.35f;
 
     public override void Show()
     {
@@ -19,7 +19,7 @@ public class LoginScreenView : UIScreen
         StartCoroutine(FadeOut());
     }
 
-    IEnumerator FadeIn()
+    private IEnumerator FadeIn()
     {
         float elapsed = 0f;
 
@@ -27,10 +27,10 @@ public class LoginScreenView : UIScreen
         contentGroup.interactable = false;
         contentGroup.blocksRaycasts = false;
 
-        while (elapsed < FadeInDuration)
+        while (elapsed < fadeInDuration)
         {
             elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / FadeInDuration);
+            float t = Mathf.Clamp01(elapsed / fadeInDuration);
             
             float eased = Mathf.SmoothStep(0f, 1f, t);
 
@@ -50,10 +50,10 @@ public class LoginScreenView : UIScreen
         contentGroup.interactable = false;
         contentGroup.blocksRaycasts = false;
 
-        while (elapsed < FadeOutDuration)
+        while (elapsed < fadeOutDuration)
         {
             elapsed += Time.deltaTime;
-            float t = elapsed / FadeOutDuration;
+            float t = elapsed / fadeOutDuration;
             contentGroup.alpha = 1f - t;
             yield return null;
         }

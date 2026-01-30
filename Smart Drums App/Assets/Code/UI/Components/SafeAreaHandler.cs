@@ -3,27 +3,27 @@ using UnityEngine;
 [RequireComponent(typeof(RectTransform))]
 public class SafeAreaHandler : MonoBehaviour
 {
-    RectTransform rectTransform;
-    Rect lastSafeArea;
-    
-    void Awake()
+    private RectTransform _rectTransform;
+    private Rect _lastSafeArea;
+
+    private void Awake()
     {
-        rectTransform = GetComponent<RectTransform>();
+        _rectTransform = GetComponent<RectTransform>();
         ApplySafeArea();
     }
 
-    void Update()
+    private void Update()
     {
-        if (Screen.safeArea != lastSafeArea)
+        if (Screen.safeArea != _lastSafeArea)
         {
             ApplySafeArea();
         }
     }
-    
-    void ApplySafeArea()
+
+    private void ApplySafeArea()
     {
         Rect safeArea = Screen.safeArea;
-        lastSafeArea = safeArea;
+        _lastSafeArea = safeArea;
         
         Vector2 min = safeArea.position;
         Vector2 max = safeArea.position + safeArea.size;
@@ -34,7 +34,7 @@ public class SafeAreaHandler : MonoBehaviour
         max.x /= Screen.width;
         max.y /= Screen.height;
         
-        rectTransform.anchorMin = min;
-        rectTransform.anchorMax = max;
+        _rectTransform.anchorMin = min;
+        _rectTransform.anchorMax = max;
     }
 }

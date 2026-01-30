@@ -20,17 +20,17 @@ public class DrumPieceView : MonoBehaviour
     [SerializeField] private Color labelNormalColor;
     [SerializeField] private Color labelMappedColor;
 
-    private string pieceId;
+    private string _pieceId;
     
-    private bool isMapped;
-    private Coroutine flashRoutine;
+    private bool _isMapped;
+    private Coroutine _flashRoutine;
 
     public void Setup(Sprite sprite, string id)
     {
-        pieceId = id;
+        _pieceId = id;
         icon.sprite = sprite;
         icon.color = normalColor;
-        isMapped = false;
+        _isMapped = false;
 
         if (!label) return;
         label.text = id;
@@ -42,7 +42,7 @@ public class DrumPieceView : MonoBehaviour
     /// </summary>
     public void OnHit()
     {
-        if (!isMapped)
+        if (!_isMapped)
         {
             Map();
         }
@@ -54,7 +54,7 @@ public class DrumPieceView : MonoBehaviour
     
     private void Map()
     {
-        isMapped = true;
+        _isMapped = true;
         icon.color = mappedColor;
         
         if (label)
@@ -63,10 +63,10 @@ public class DrumPieceView : MonoBehaviour
 
     private void PlayHitFeedback()
     {
-        if (flashRoutine != null)
-            StopCoroutine(flashRoutine);
+        if (_flashRoutine != null)
+            StopCoroutine(_flashRoutine);
 
-        flashRoutine = StartCoroutine(Flash());
+        _flashRoutine = StartCoroutine(Flash());
     }
     
     private IEnumerator Flash()
@@ -89,7 +89,7 @@ public class DrumPieceView : MonoBehaviour
     
     public void ResetMapping()
     {
-        isMapped = false;
+        _isMapped = false;
         icon.color = normalColor;
         
         if (label)

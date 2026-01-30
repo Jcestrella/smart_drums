@@ -2,8 +2,8 @@ using UnityEngine;
 
 public static class ScreenOrientationHelper
 {
-    private const float DEFAULT_DPI = 160f;
-    private const float TABLET_MIN_SIZE_DP = 600f;
+    private const float DefaultDPI = 160f;
+    private const float TabletMinSizeDp = 600f;
     
     public static void AllowAll()
     {
@@ -28,11 +28,11 @@ public static class ScreenOrientationHelper
     
     public static void SetOrientationBasedOnDeviceType()
     {
-        float dpi = Screen.dpi == 0 ? DEFAULT_DPI : Screen.dpi;
-        float widthDp = Screen.width / (dpi / DEFAULT_DPI);
-        float heightDp = Screen.height / (dpi / DEFAULT_DPI);
+        float dpi = Screen.dpi == 0 ? DefaultDPI : Screen.dpi;
+        float widthDp = Screen.width / (dpi / DefaultDPI);
+        float heightDp = Screen.height / (dpi / DefaultDPI);
 
-        bool isTablet = Mathf.Min(widthDp, heightDp) >= TABLET_MIN_SIZE_DP;
+        bool isTablet = Mathf.Min(widthDp, heightDp) >= TabletMinSizeDp;
 
         if (isTablet)
         {
