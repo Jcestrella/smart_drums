@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class UIFlowController : MonoBehaviour
 {
-    [SerializeField] UIScreen loginScreen;
-    [SerializeField] UIScreen mainMenuScreen;
-    [SerializeField] UIScreen connectVDrumScreen;
+    [SerializeField] private UIScreen loginScreen;
+    [SerializeField] private UIScreen mainMenuScreen;
+    [SerializeField] private UIScreen connectVDrumScreen;
     
     public void ShowMainMenu()
     {

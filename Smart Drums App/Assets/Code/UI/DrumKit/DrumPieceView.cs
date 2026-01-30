@@ -20,7 +20,7 @@ public class DrumPieceView : MonoBehaviour
     [SerializeField] private Color labelNormalColor;
     [SerializeField] private Color labelMappedColor;
 
-    public string pieceId;
+    private string pieceId;
     
     private bool isMapped;
     private Coroutine flashRoutine;
