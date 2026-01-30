@@ -5,18 +5,18 @@ using UnityEngine.UI;
 
 public class LoginUIController : MonoBehaviour
 {
-    private const float LOGIN_DELAY_SECONDS = 1.5f;
+    private const float LoginDelaySeconds = 1.5f;
     
     [Header("Modal")]
     [SerializeField] private GameObject modalDialog;
     
     [Header("Login Button")]
-    [SerializeField] Button loginButton;
-    [SerializeField] TMP_Text loginButtonText;
-    [SerializeField] GameObject loginButtonSpinner;
-    [SerializeField] UIFlowController flowController;
-    
-    void Start()
+    [SerializeField] private Button loginButton;
+    [SerializeField] private TMP_Text loginButtonText;
+    [SerializeField] private GameObject loginButtonSpinner;
+    [SerializeField] private UIFlowController flowController;
+
+    private void Start()
     {
         modalDialog.SetActive(false);
         loginButtonSpinner.SetActive(false);
@@ -33,13 +33,13 @@ public class LoginUIController : MonoBehaviour
         StartCoroutine(FakeLogin());
     }
 
-    IEnumerator FakeLogin()
+    private IEnumerator FakeLogin()
     {
         loginButton.interactable = false;
         loginButtonText.gameObject.SetActive(false);
         loginButtonSpinner.SetActive(true);
         
-        yield return new WaitForSeconds(LOGIN_DELAY_SECONDS);
+        yield return new WaitForSeconds(LoginDelaySeconds);
         
         loginButtonSpinner.SetActive(false);
         loginButtonText.gameObject.SetActive(true);

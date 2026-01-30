@@ -3,15 +3,17 @@ using UnityEngine;
 
 public class SplashScreenView : MonoBehaviour
 {
-    [SerializeField] float duration = 2f;
-    [SerializeField] LoginScreenView loginScreen;
+    [SerializeField] private float duration = 2f;
+    [SerializeField] private LoginScreenView loginScreen;
 
-    void OnEnable()
+    private void OnEnable()
     {
+        ScreenOrientationHelper.AllowAll();
+        
         StartCoroutine(SplashRoutine());
     }
 
-    IEnumerator SplashRoutine()
+    private IEnumerator SplashRoutine()
     {
         yield return new WaitForSeconds(duration);
         

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feabf2980fb303e48854f0adcc0b6c02, type: 3}
+  m_Name: GenericKitLayout
+  m_EditorClassIdentifier: Assembly-CSharp::DrumKitLayoutSO
+  pieces:
+  - pieceId: SNR
+    sprite: {fileID: -3827478323397634593, guid: 58fcd39e5a901364ba981fafa866f057, type: 3}
+    anchoredPosition: {x: 0, y: -108}
+    size: {x: 296, y: 296}
+  - pieceId: KICK
+    sprite: {fileID: -1413995683505737916, guid: 5790315f4382ef944a97ea1d5f11f970, type: 3}
+    anchoredPosition: {x: 189, y: -278}
+    size: {x: 154, y: 300}
+  - pieceId: HH
+    sprite: {fileID: -1626142692654064182, guid: 64fac7d0c53fac449a0653ae886ad537, type: 3}
+    anchoredPosition: {x: -391, y: -62}
+    size: {x: 215, y: 215}
+  - pieceId: HHC
+    sprite: {fileID: -2559774784860361607, guid: b633a36d23320b24baa1627180a03996, type: 3}
+    anchoredPosition: {x: -178, y: -278}
+    size: {x: 154, y: 300}
+  - pieceId: CR
+    sprite: {fileID: 21300000, guid: aa42eac0fe72c744cbdf240ff4d08df8, type: 3}
+    anchoredPosition: {x: -300, y: 107.5}
+    size: {x: 205, y: 205}
+  - pieceId: RD
+    sprite: {fileID: 8341338707945613840, guid: 9d895ba570a3788469bf4a1691e5a2b6, type: 3}
+    anchoredPosition: {x: 281, y: 111}
+    size: {x: 221, y: 221}
+  - pieceId: T1
+    sprite: {fileID: 8280976935620909737, guid: 6ae8ff035caf3784f8c3d66e747abbe8, type: 3}
+    anchoredPosition: {x: -135, y: 70}
+    size: {x: 181, y: 181}
+  - pieceId: T2
+    sprite: {fileID: -1415423194793573171, guid: c095b290ccfc8424cb629bf37f701f15, type: 3}
+    anchoredPosition: {x: 106, y: 55}
+    size: {x: 181, y: 181}
+  - pieceId: T3
+    sprite: {fileID: 259567921307192871, guid: 86bd5af966f55324ea37542a87a5b9cd, type: 3}
+    anchoredPosition: {x: 416, y: -62}
+    size: {x: 181, y: 181}
