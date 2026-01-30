@@ -15,37 +15,37 @@ MonoBehaviour:
   pieces:
   - pieceId: HH
     sprite: {fileID: -1626142692654064182, guid: 64fac7d0c53fac449a0653ae886ad537, type: 3}
-    anchoredPosition: {x: -417, y: -180}
-    size: {x: 215, y: 215}
+    anchoredPosition: {x: -609, y: -223}
+    size: {x: 350, y: 350}
   - pieceId: CR
     sprite: {fileID: 21300000, guid: aa42eac0fe72c744cbdf240ff4d08df8, type: 3}
-    anchoredPosition: {x: -240.5, y: 14.5}
-    size: {x: 205, y: 205}
+    anchoredPosition: {x: -364, y: 74}
+    size: {x: 350, y: 350}
   - pieceId: HHC
     sprite: {fileID: -2559774784860361607, guid: b633a36d23320b24baa1627180a03996, type: 3}
-    anchoredPosition: {x: -215, y: -238}
-    size: {x: 154, y: 300}
+    anchoredPosition: {x: -314, y: -276}
+    size: {x: 200, y: 350}
   - pieceId: T1
     sprite: {fileID: 8280976935620909737, guid: 6ae8ff035caf3784f8c3d66e747abbe8, type: 3}
-    anchoredPosition: {x: -80, y: -50.5}
-    size: {x: 181, y: 181}
+    anchoredPosition: {x: -125, y: -38}
+    size: {x: 250, y: 250}
   - pieceId: SNR
     sprite: {fileID: -3827478323397634593, guid: 58fcd39e5a901364ba981fafa866f057, type: 3}
-    anchoredPosition: {x: -45.6, y: -279}
-    size: {x: 185, y: 185}
+    anchoredPosition: {x: -89, y: -326}
+    size: {x: 250, y: 250}
   - pieceId: T2
     sprite: {fileID: -1415423194793573171, guid: c095b290ccfc8424cb629bf37f701f15, type: 3}
-    anchoredPosition: {x: 116, y: -50}
-    size: {x: 181, y: 181}
+    anchoredPosition: {x: 140, y: -38}
+    size: {x: 250, y: 250}
   - pieceId: RD
     sprite: {fileID: 8341338707945613840, guid: 9d895ba570a3788469bf4a1691e5a2b6, type: 3}
-    anchoredPosition: {x: 264, y: 22.5}
-    size: {x: 221, y: 221}
+    anchoredPosition: {x: 389, y: 74}
+    size: {x: 350, y: 350}
   - pieceId: KICK
     sprite: {fileID: -1413995683505737916, guid: 5790315f4382ef944a97ea1d5f11f970, type: 3}
-    anchoredPosition: {x: 230.5, y: -238}
-    size: {x: 154, y: 300}
+    anchoredPosition: {x: 314, y: -276}
+    size: {x: 200, y: 350}
   - pieceId: T3
     sprite: {fileID: 259567921307192871, guid: 86bd5af966f55324ea37542a87a5b9cd, type: 3}
-    anchoredPosition: {x: 448, y: -146}
-    size: {x: 181, y: 181}
+    anchoredPosition: {x: 539, y: -204}
+    size: {x: 250, y: 250}
