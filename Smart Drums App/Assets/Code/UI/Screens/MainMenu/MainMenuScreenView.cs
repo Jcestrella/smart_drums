@@ -1,5 +1,10 @@
+﻿using UnityEngine;
+
 public class MainMenuScreen : UIScreen
 {
+    [SerializeField] private GameObject noConnectedDialog;
+    [SerializeField] private UIFlowController flowController;
+
     public override void Show()
     {
         ScreenOrientationHelper.AllowAll();
@@ -10,4 +15,18 @@ public class MainMenuScreen : UIScreen
     {
         gameObject.SetActive(false);
     }
+
+    public void StartWorkoutPressed()
+    {
+        if(MidiDeviceManager.Instance.IsDeviceConnected){
+            flowController.StartWorkout();
+        }else{
+            noConnectedDialog.SetActive(true);
+        }
+    }
+
+    public void OnNoConnectedDialogOkClicked(){
+        noConnectedDialog.SetActive(false);
+    }
+
 }

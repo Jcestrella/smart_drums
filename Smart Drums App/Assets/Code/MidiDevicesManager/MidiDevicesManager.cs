@@ -9,8 +9,9 @@ using UnityEngine.Diagnostics;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
 
-public class MidiDeviceManager : MonoBehaviour
-{
+public class MidiDeviceManager : MonoBehaviour{   
+    public static MidiDeviceManager Instance { get; private set; }
+
     #region Exposed attributes
     [SerializeField] bool _useCallback = false;
     [SerializeField] public TMP_Text PortInfo;
@@ -21,6 +22,16 @@ public class MidiDeviceManager : MonoBehaviour
 
     MidiIn _probe;
     ConcurrentQueue<string> _logLines = new ConcurrentQueue<string>();
+
+    private void Awake(){
+        // Check if an instance already exists
+        if (Instance != null && Instance != this){
+            Destroy(this.gameObject);
+        }else{
+            Instance = this;
+            DontDestroyOnLoad(this.gameObject);
+        }
+    }
 
     void Start()
     {
