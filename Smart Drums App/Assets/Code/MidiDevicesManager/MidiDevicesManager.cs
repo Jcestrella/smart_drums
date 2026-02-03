@@ -9,16 +9,29 @@ using UnityEngine.Diagnostics;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
 
-public class MidiDeviceManager : MonoBehaviour
-{
+public class MidiDeviceManager : MonoBehaviour{   
+    public static MidiDeviceManager Instance { get; private set; }
+
     #region Exposed attributes
     [SerializeField] bool _useCallback = false;
     [SerializeField] public TMP_Text PortInfo;
     [SerializeField] public TMP_Text LastNote;
+    [SerializeField] public GameObject ConnectivityIndicator;
+    [SerializeField] public bool IsDeviceConnected;
     #endregion
 
     MidiIn _probe;
     ConcurrentQueue<string> _logLines = new ConcurrentQueue<string>();
+
+    private void Awake(){
+        // Check if an instance already exists
+        if (Instance != null && Instance != this){
+            Destroy(this.gameObject);
+        }else{
+            Instance = this;
+            DontDestroyOnLoad(this.gameObject);
+        }
+    }
 
     void Start()
     {
@@ -42,8 +55,12 @@ public class MidiDeviceManager : MonoBehaviour
 
     void Update(){
         int currentSystemCount = _probe.PortCount;
-
-        if (_ports.Count != currentSystemCount){
+        IsDeviceConnected=currentSystemCount>0;
+        if (ConnectivityIndicator){
+            ConnectivityIndicator.SetActive(IsDeviceConnected);
+        }
+        if (_ports.Count != currentSystemCount)
+        {
             List<string> currentOnlineDeviceNames = new List<string>();
             for (int i = 0; i < currentSystemCount; i++)
             {
