@@ -5,9 +5,12 @@ public class WorkoutScreen : UIScreen{
     [SerializeField] private UIFlowController flowController;
     [SerializeField] private DrumKitView drumKitView;
     [SerializeField] private DrumKitLayoutSO defaultLayout;
+    [SerializeField] private AudioSource audioSource;
 
     [Header("UI")]
     [SerializeField] private GameObject drumArea;
+    [SerializeField] private GameObject hitMeters;
+    [SerializeField] private GameObject topBar;
     [SerializeField] private GameObject pausedDialog;
     [SerializeField] private GameObject workoutCompleted;
     
@@ -18,10 +21,11 @@ public class WorkoutScreen : UIScreen{
     [Header("Timer")]
     [SerializeField] private WorkoutTimer timer;
     
-    [SerializeField] private float workoutDuration = 60f;
     private float _elapsed;
     private bool _isPaused;
-    
+    private AudioClip _song;
+    private const string HardcodedSongPath = "Audio/Music/pixabay-drum-beat-music";
+
     public override void Show()
     {
         ScreenOrientationHelper.SetOrientationBasedOnDeviceType();
@@ -37,14 +41,16 @@ public class WorkoutScreen : UIScreen{
         workoutCompleted.SetActive(false);
         pausedDialog.SetActive(false);
         drumArea.SetActive(true);
-        
+        hitMeters.SetActive(true);
+        topBar.SetActive(true);
+
         StartWorkout();
     }
 
     public override void Hide()
     {
         ScreenOrientationHelper.AllowAll();
-
+        StopSong();
         gameObject.SetActive(false);
     }
 
@@ -54,22 +60,24 @@ public class WorkoutScreen : UIScreen{
             return;
         }
 
+        //Pause if screen is touched.
+        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame){
+            PauseWorkout();
+            return;
+        }
+
         _elapsed += Time.deltaTime;
         timer.SetTime(_elapsed);
-        
-        if (_elapsed >= workoutDuration)
-            EndWorkout();
 
-        if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame){
-            //Vector2 posicion = Pointer.current.position.ReadValue();
-            //Debug.Log("Detected touch at: " + posicion);
-            PauseWorkout();
+        if (!audioSource.isPlaying){
+            EndWorkout();
         }
     }
     
     void PauseWorkout()
     {
         _isPaused = true;
+        audioSource.Pause();
         pausedDialog.SetActive(true);
     }
     
@@ -77,6 +85,8 @@ public class WorkoutScreen : UIScreen{
     {
         pausedDialog.SetActive(false);
         _isPaused = false;
+        audioSource.UnPause();
+        return;
     }
 
     public void OnPausedDialogLeaveWorkoutClicked()
@@ -87,18 +97,38 @@ public class WorkoutScreen : UIScreen{
         flowController.ShowMainMenu();
     }
 
+    void PlaySong()
+    {
+        _song = Resources.Load<AudioClip>(HardcodedSongPath);
+        if (_song == null)
+        {
+            Debug.Log("Could not load: " + HardcodedSongPath);
+        }
+        audioSource.clip = _song;
+        audioSource.loop = false;
+        audioSource.Play();
+    }
+    public void StopSong()
+    {
+        audioSource.Stop();
+    }
+
     private void StartWorkout()
     {
         _elapsed = 0f;
         _isPaused = false;
+        PlaySong();
         timer.Reset();
     }
     
     private void EndWorkout()
     {
         _isPaused = true;
+        StopSong();
         drumArea.SetActive(false);
+        hitMeters.SetActive(false);
         workoutCompleted.SetActive(true);
+        topBar.SetActive(false);
     }
 
     void OnEnable()
