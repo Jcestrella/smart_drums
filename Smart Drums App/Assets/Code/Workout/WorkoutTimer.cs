@@ -18,11 +18,4 @@ public class WorkoutTimer : MonoBehaviour
     {
         SetTime(0);
     }
-
-    string Format(float t)
-    {
-        int min = Mathf.FloorToInt(t / 60);
-        int sec = Mathf.FloorToInt(t % 60);
-        return $"{min:00}:{sec:00}";
-    }
 }
