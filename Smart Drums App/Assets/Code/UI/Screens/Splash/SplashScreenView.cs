@@ -4,7 +4,7 @@ using UnityEngine;
 public class SplashScreenView : MonoBehaviour
 {
     [SerializeField] private float duration = 2f;
-    [SerializeField] private LoginScreenView loginScreen;
+    [SerializeField] private UIFlowController flowController;
 
     private void OnEnable()
     {
@@ -17,7 +17,7 @@ public class SplashScreenView : MonoBehaviour
     {
         yield return new WaitForSeconds(duration);
         
-        loginScreen.Show();
+        flowController.ShowLogin();
         gameObject.SetActive(false);
     }
 }

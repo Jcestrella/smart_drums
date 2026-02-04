@@ -21,6 +21,11 @@ public class UIFlowController : MonoBehaviour
         _currentScreen.Show();
     }
 
+    public void ShowLogin()
+    {
+        Show(loginScreen);
+    }
+    
     public void ShowMainMenu()
     {
         Show(mainMenuScreen);
