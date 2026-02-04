@@ -10,7 +10,7 @@ public class DrumKitLayoutSO : ScriptableObject
 [System.Serializable]
 public class DrumPieceLayout
 {
-    public string pieceId;
+    public DrumPadType padType;
     public Sprite sprite;
     public Vector2 anchoredPosition;
     public Vector2 size;

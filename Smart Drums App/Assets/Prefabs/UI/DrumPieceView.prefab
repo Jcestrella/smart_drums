@@ -121,19 +121,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1480660480888330561}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 924851082036506402}
-        m_TargetAssemblyTypeName: DrumPieceView, Assembly-CSharp
-        m_MethodName: OnClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &924851082036506402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,6 +135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrumPieceView
   icon: {fileID: 1480660480888330561}
+  button: {fileID: 63445761467703825}
   normalColor: {r: 0.8470589, g: 0.8470589, b: 0.8470589, a: 1}
   mappedColor: {r: 1, g: 0.38431373, b: 0, a: 1}
   flashAlpha: 0.4
@@ -154,7 +143,6 @@ MonoBehaviour:
   label: {fileID: 356210659300735771}
   labelNormalColor: {r: 0.28235295, g: 0.28235295, b: 0.28235295, a: 1}
   labelMappedColor: {r: 1, g: 1, b: 1, a: 1}
-  pieceId: 
 --- !u!1 &7014714892438970739
 GameObject:
   m_ObjectHideFlags: 0
