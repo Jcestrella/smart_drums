@@ -24,7 +24,7 @@ public class WorkoutScreen : UIScreen{
     private float _elapsed;
     private bool _isPaused;
     private AudioClip _song;
-    private const string _song_path = "Audio/Music/pixabay-drum-beat-music";
+    private const string HardcodedSongPath = "Audio/Music/pixabay-drum-beat-music";
 
     public override void Show()
     {
@@ -99,10 +99,10 @@ public class WorkoutScreen : UIScreen{
 
     void PlaySong()
     {
-        _song = Resources.Load<AudioClip>(_song_path);
+        _song = Resources.Load<AudioClip>(HardcodedSongPath);
         if (_song == null)
         {
-            Debug.Log("Could not load: " + _song_path);
+            Debug.Log("Could not load: " + HardcodedSongPath);
         }
         audioSource.clip = _song;
         audioSource.loop = false;
