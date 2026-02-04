@@ -6,23 +6,38 @@ public class UIFlowController : MonoBehaviour
     [SerializeField] private UIScreen mainMenuScreen;
     [SerializeField] private UIScreen connectVDrumScreen;
     [SerializeField] private UIScreen workoutScreen;
+    
+    private UIScreen _currentScreen;
+    
+    void Show(UIScreen next)
+    {
+        if (_currentScreen == next)
+            return;
 
+        if (_currentScreen)
+            _currentScreen.Hide();
+
+        _currentScreen = next;
+        _currentScreen.Show();
+    }
+
+    public void ShowLogin()
+    {
+        Show(loginScreen);
+    }
+    
     public void ShowMainMenu()
     {
-        loginScreen.Hide();
-        connectVDrumScreen.Hide();
-        mainMenuScreen.Show();
+        Show(mainMenuScreen);
     }
     
     public void ShowConnectVDrum()
     {
-        mainMenuScreen.Hide();
-        connectVDrumScreen.Show();
+        Show(connectVDrumScreen);
     }
 
     public void StartWorkout()
     {
-        mainMenuScreen.Hide();
-        workoutScreen.Show();
+        Show(workoutScreen);
     }
 }
