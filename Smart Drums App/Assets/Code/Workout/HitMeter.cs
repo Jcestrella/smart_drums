@@ -5,12 +5,14 @@ public class HitMeter : MonoBehaviour
 {
     [SerializeField] private Image fill;
     [SerializeField] private float decaySpeed = 2f;
+    
+    private const float MaxMidiVelocity = 127f;
 
     float _value;
 
     public void RegisterHit(int velocity)
     {
-        _value = Mathf.Clamp01(_value + velocity / 127f);
+        _value = Mathf.Clamp01(_value + velocity / MaxMidiVelocity);
         UpdateUI();
     }
 
