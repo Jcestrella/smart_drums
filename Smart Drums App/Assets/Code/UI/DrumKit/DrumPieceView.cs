@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class DrumPieceView : MonoBehaviour
 {
     [SerializeField] private Image icon;
+    [SerializeField] private Button button;
     
     [Header("Colors")]
     [SerializeField] private Color normalColor;
@@ -19,21 +20,33 @@ public class DrumPieceView : MonoBehaviour
     [SerializeField] private TMPro.TextMeshProUGUI label;
     [SerializeField] private Color labelNormalColor;
     [SerializeField] private Color labelMappedColor;
+    
+    [Header("Workout")]
+    [SerializeField] private float hitHoldTime = 0.12f;
+    private Coroutine _workoutRoutine;
 
-    private string _pieceId;
+    private DrumPadType _padType;
     
     private bool _isMapped;
     private Coroutine _flashRoutine;
 
-    public void Setup(Sprite sprite, string id)
+    void Awake()
     {
-        _pieceId = id;
+        if (button == null)
+            Debug.LogError("Button not assigned in DrumPieceView", this);
+
+        button.onClick.AddListener(OnClick);
+    }
+    
+    public void Setup(Sprite sprite, DrumPadType padType)
+    {
+        _padType = padType;
         icon.sprite = sprite;
         icon.color = normalColor;
         _isMapped = false;
 
         if (!label) return;
-        label.text = id;
+        label.text = DrumPadLabels.Get(padType);
         label.color = labelNormalColor;
     }
     
@@ -43,16 +56,12 @@ public class DrumPieceView : MonoBehaviour
     public void OnHit()
     {
         if (!_isMapped)
-        {
-            Map();
-        }
-        else
-        {
-            PlayHitFeedback();
-        }
+            return;
+
+        PlayHitFeedback();
     }
     
-    private void Map()
+    public void SetMapped()
     {
         _isMapped = true;
         icon.color = mappedColor;
@@ -84,7 +93,13 @@ public class DrumPieceView : MonoBehaviour
 
     public void OnClick()
     {
-        OnHit();
+        DrumMappingController.Instance.StartMapping(_padType);
+    }
+    
+    public void SetInteractable(bool value)
+    {
+        if (button)
+            button.interactable = value;
     }
     
     public void ResetMapping()
@@ -95,4 +110,26 @@ public class DrumPieceView : MonoBehaviour
         if (label)
             label.color = labelNormalColor;
     }
+
+    #region Workout
+    public void OnWorkoutHit()
+    {
+        if (_workoutRoutine != null)
+            StopCoroutine(_workoutRoutine);
+
+        _workoutRoutine = StartCoroutine(WorkoutHitRoutine());
+    }
+    
+    private IEnumerator WorkoutHitRoutine()
+    {
+        icon.color = mappedColor;
+        yield return new WaitForSeconds(hitHoldTime);
+        icon.color = normalColor;
+    }
+    
+    public void SetWorkoutMode()
+    {
+        icon.color = normalColor;
+    }
+    #endregion
 }
