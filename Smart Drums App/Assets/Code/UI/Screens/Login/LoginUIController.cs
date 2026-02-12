@@ -10,6 +10,10 @@ public class LoginUIController : MonoBehaviour
     [Header("Modal")]
     [SerializeField] private GameObject modalDialog;
     
+    [Header("Login Form")]
+    [SerializeField] private TMP_InputField emailInput;
+    [SerializeField] private TMP_InputField passwordInput;
+    
     [Header("Login Button")]
     [SerializeField] private Button loginButton;
     [SerializeField] private TMP_Text loginButtonText;
@@ -24,7 +28,38 @@ public class LoginUIController : MonoBehaviour
 
     public void OnLoginClicked()
     {
-        modalDialog.SetActive(true);
+        string email = emailInput.text.Trim();
+        string password = passwordInput.text.Trim();
+
+        if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+        {
+            Debug.LogError("Email and Password are required");
+            return;
+        }
+        
+        SetLoading(true);
+        
+        LoginRequest request = new LoginRequest
+        {
+            email = email,
+            password = password
+        };
+        
+        ApiManager.Instance.SendRequest<LoginResponse>(ApiEndpoints.Login, "POST", request, OnLoginSuccess, OnLoginError);
+    }
+
+    private void OnLoginSuccess(LoginResponse response)
+    {
+        SetLoading(false);
+        
+        SessionManager.SetSession(response.idToken, response.refreshToken);
+        flowController.ShowMainMenu();
+    }
+
+    private void OnLoginError(string error)
+    {
+        SetLoading(false);
+        Debug.LogError(error);
     }
 
     public void OnModalNextClicked()
@@ -46,5 +81,12 @@ public class LoginUIController : MonoBehaviour
         loginButton.interactable = true;
         
         flowController.ShowMainMenu();
+    }
+
+    private void SetLoading(bool isLoading)
+    {
+        loginButtonText.gameObject.SetActive(!isLoading);
+        loginButtonSpinner.SetActive(isLoading);
+        loginButton.interactable = !isLoading;
     }
 }

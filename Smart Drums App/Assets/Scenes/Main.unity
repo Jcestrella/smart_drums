@@ -3760,6 +3760,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AppBootstrapper
   midiDeviceManagerPrefab: {fileID: 4853136667844033531, guid: 119de6791fb4c83449260359453c627e, type: 3}
   drumMappingControllerPrefab: {fileID: 7987570958906321378, guid: 6e8a0e0a12c4ac14085b4284bf3c1aa2, type: 3}
+  apiManagerPrefab: {fileID: 8563453676463883878, guid: 48dbf6391eb0f44dba535bfe95d93819, type: 3}
 --- !u!1 &718086966
 GameObject:
   m_ObjectHideFlags: 0
@@ -6028,6 +6029,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoginUIController
   modalDialog: {fileID: 589373909}
+  emailInput: {fileID: 381999085}
+  passwordInput: {fileID: 114037268}
   loginButton: {fileID: 1963094808}
   loginButtonText: {fileID: 258193006}
   loginButtonSpinner: {fileID: 1359611737}
