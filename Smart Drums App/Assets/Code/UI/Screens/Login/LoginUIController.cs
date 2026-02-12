@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class LoginUIController : MonoBehaviour
     [SerializeField] private TMP_InputField emailInput;
     [SerializeField] private TMP_InputField passwordInput;
     
+    [SerializeField] private TMP_Text errorText;
+    
     [Header("Login Button")]
     [SerializeField] private Button loginButton;
     [SerializeField] private TMP_Text loginButtonText;
@@ -28,12 +31,14 @@ public class LoginUIController : MonoBehaviour
 
     public void OnLoginClicked()
     {
+        errorText.text = string.Empty;
+        
         string email = emailInput.text.Trim();
         string password = passwordInput.text.Trim();
 
         if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
         {
-            Debug.LogError("Email and Password are required");
+            ShowError(AuthMessages.EmailOrPasswordRequired);
             return;
         }
         
@@ -60,6 +65,19 @@ public class LoginUIController : MonoBehaviour
     {
         SetLoading(false);
         Debug.LogError(error);
+
+        if (error.Contains(ApiErrorCodes.UserNotFound))
+        {
+            ShowError(AuthMessages.UserNotFound);
+        }
+        else if (error.Contains(ApiErrorCodes.Unauthorized))
+        {
+            ShowError(AuthMessages.InvalidCredentials);
+        }
+        else
+        {
+            ShowError(AuthMessages.UnexpectedError);
+        }
     }
 
     public void OnModalNextClicked()
@@ -88,5 +106,10 @@ public class LoginUIController : MonoBehaviour
         loginButtonText.gameObject.SetActive(!isLoading);
         loginButtonSpinner.SetActive(isLoading);
         loginButton.interactable = !isLoading;
+    }
+
+    private void ShowError(string message)
+    {
+        errorText.text = message;
     }
 }

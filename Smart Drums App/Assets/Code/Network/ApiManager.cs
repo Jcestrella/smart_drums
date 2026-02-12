@@ -47,12 +47,25 @@ public class ApiManager : MonoBehaviour
 
         yield return request.SendWebRequest();
 
-        if (request.responseCode == 401)
+        if (request.responseCode >= 400)
         {
-            yield return Handle401(() =>
+            string errorBody = request.downloadHandler.text;
+            
+            Debug.Log("Http Error: " + request.responseCode);
+            Debug.Log("Response: " + errorBody);
+            
+            ApiErrorResponse errorResponse = JsonUtility.FromJson<ApiErrorResponse>(errorBody);
+
+            if (errorResponse != null && !string.IsNullOrEmpty(errorResponse.error))
             {
-                SendRequest(url, method, body, onSuccess, onError);
-            });
+                onError?.Invoke(errorResponse.error);
+            }
+            else
+            {
+                onError?.Invoke("Unexpected server error");
+            }
+            
+            yield break;
         }
 
         if (request.result != UnityWebRequest.Result.Success)
