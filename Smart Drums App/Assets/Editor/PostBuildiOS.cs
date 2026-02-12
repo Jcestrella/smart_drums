@@ -17,7 +17,16 @@ public static class PostBuildiOS
         plist.ReadFromFile(plistPath);
 
         plist.root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
+        plist.root.SetString("NSBluetoothAlwaysUsageDescription","This game requires Bluetooth to pair MIDI instruments.");
+        File.WriteAllText(plistPath,plist.WriteToString());
 
-        File.WriteAllText(plistPath, plist.WriteToString());
+        //Add required .framework
+        string projectPath=PBXProject.GetPBXProjectPath(path);
+        PBXProject project=new PBXProject();
+        project.ReadFromFile(projectPath);
+        string targetGuid=project.GetUnityFrameworkTargetGuid();
+        project.AddFrameworkToProject(targetGuid,"CoreAudioKit.framework",false);
+        project.AddFrameworkToProject(targetGuid,"CoreMIDI.framework",false);
+        project.WriteToFile(projectPath);
     }
 }
