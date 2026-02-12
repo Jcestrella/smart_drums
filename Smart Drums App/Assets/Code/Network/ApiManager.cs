@@ -46,6 +46,14 @@ public class ApiManager : MonoBehaviour
         using UnityWebRequest request = BuildRequest(url, method, body);
 
         yield return request.SendWebRequest();
+        
+        if (request.responseCode == 401)
+        {
+            yield return Handle401(() =>
+            {
+                SendRequest(url, method, body, onSuccess, onError);
+            });
+        }
 
         if (request.responseCode >= 400)
         {
