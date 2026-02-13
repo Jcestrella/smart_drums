@@ -8,6 +8,21 @@ public class UIFlowController : MonoBehaviour
     [SerializeField] private UIScreen workoutScreen;
     
     private UIScreen _currentScreen;
+
+    void OnEnable()
+    {
+        ApiManager.OnForcedLogout += HandleForcedLogout;
+    }
+
+    void OnDisable()
+    {
+        ApiManager.OnForcedLogout -= HandleForcedLogout;
+    }
+
+    private void HandleForcedLogout()
+    {
+        ShowLogin();
+    }
     
     void Show(UIScreen next)
     {
