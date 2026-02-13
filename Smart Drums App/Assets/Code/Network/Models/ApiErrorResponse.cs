@@ -4,5 +4,4 @@ using System;
 public class ApiErrorResponse
 {
     public string error;
-    public bool authorizedByIDS;
 }
