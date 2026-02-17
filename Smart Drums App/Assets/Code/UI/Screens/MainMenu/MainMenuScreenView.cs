@@ -4,16 +4,17 @@ public class MainMenuScreen : UIScreen
 {
     [SerializeField] private GameObject connectivityIndicator;
     [SerializeField] private GameObject noConnectedDialog;
+    [SerializeField] private GameObject bluetoohDialog;
     [SerializeField] private UIFlowController flowController;
 
     public override void Show()
     {
         ScreenOrientationHelper.AllowAll();
         gameObject.SetActive(true);
+        
     }
 
-    public override void Hide()
-    {
+    public override void Hide(){
         gameObject.SetActive(false);
     }
     
@@ -23,7 +24,7 @@ public class MainMenuScreen : UIScreen
 
         MidiDeviceManager.Instance.OnDeviceConnected += HandleConnected;
         MidiDeviceManager.Instance.OnDeviceDisconnected += HandleDisconnected;
-        
+        MidiBluethoothDevicesManager.Instance.OnDeviceConnected+=HandleDeviceConnected;
         Refresh();
     }
 
@@ -33,6 +34,7 @@ public class MainMenuScreen : UIScreen
 
         MidiDeviceManager.Instance.OnDeviceConnected -= HandleConnected;
         MidiDeviceManager.Instance.OnDeviceDisconnected -= HandleDisconnected;
+        MidiBluethoothDevicesManager.Instance.OnDeviceConnected-=HandleDeviceConnected;
     }
 
     void Refresh()
@@ -53,20 +55,31 @@ public class MainMenuScreen : UIScreen
         connectivityIndicator.SetActive(false);
     }
 
-    public void StartWorkoutPressed()
-    {
-        if(MidiDeviceManager.Instance.IsDeviceConnected)
-        {
+    public void StartWorkoutPressed(){
+        if (MidiDeviceManager.Instance.IsDeviceConnected){
             flowController.StartWorkout();
-        }
-        else
-        {
+        }else{
             noConnectedDialog.SetActive(true);
         }
     }
 
+    public void BluetoothPressed(){
+    #if UNITY_EDITOR||UNITY_ANDROID
+        bluetoohDialog.SetActive(true); 
+    #endif
+        MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
+    }
+
+    void HandleDeviceConnected(string name){
+        bluetoohDialog.SetActive(false);
+    }
+
     public void OnNoConnectedDialogOkClicked(){
         noConnectedDialog.SetActive(false);
+    }
+
+    public void OnBluetoothDialogCancelClicked(){
+        bluetoohDialog.SetActive(false);
     }
 
 }
