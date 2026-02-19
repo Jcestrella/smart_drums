@@ -65,7 +65,9 @@ public class MainMenuScreen : UIScreen
     }
 
     public void BluetoothPressed(){
-#if UNITY_EDITOR || UNITY_ANDROID
+    #if UNITY_IOS
+        MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
+    #elif UNITY_EDITOR || UNITY_ANDROID
         if (MidiDeviceManager.Instance.IsDeviceConnected){
             //Just show the dialog.
         }else{
