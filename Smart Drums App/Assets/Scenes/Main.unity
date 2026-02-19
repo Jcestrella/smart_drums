@@ -905,7 +905,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 558.2422, y: -310.01093}
+  m_AnchoredPosition: {x: 537.8645, y: -310.01093}
   m_SizeDelta: {x: 0, y: 231.29652}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &120114407
@@ -1742,7 +1742,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 558.2422, y: -521.079}
+  m_AnchoredPosition: {x: 537.8645, y: -521.079}
   m_SizeDelta: {x: 700, y: 110.83954}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &298314475
@@ -2663,7 +2663,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1120.5511, y: -60}
+  m_AnchoredPosition: {x: 672.3307, y: -60}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &408110957
@@ -4615,7 +4615,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2041666068}
         m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
-        m_MethodName: OnNoConnectedDialogOkClicked
+        m_MethodName: OnBluetoothDialogOkClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5060,8 +5060,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 420.185, y: -225.86499}
-  m_SizeDelta: {x: 776.37, y: 108.83}
+  m_AnchoredPosition: {x: 520.78516, y: -225.86499}
+  m_SizeDelta: {x: 977.5703, y: 108.83}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &806429563
 MonoBehaviour:
@@ -5083,9 +5083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Trying to connect to a Bluetooth
-
-    V-Drums.'
+  m_text: Trying to connect to a Bluetooth V-Drums.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5230,6 +5228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 724e6a7d940e34d67aee62695b5ac8e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MidiBluethoothDevicesManager
+  DeviceConnectedName: 
 --- !u!1 &877465562
 GameObject:
   m_ObjectHideFlags: 0
@@ -6491,6 +6490,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1225840937}
+  - component: {fileID: 1225840938}
   m_Layer: 5
   m_Name: BluetoothDialog
   m_TagString: Untagged
@@ -6518,6 +6518,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1201.9629, y: 2214.6006}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1225840938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1225840936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7ef0d75c1d3c5f48a629391ce89bfe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BluetoothDialog
+  cancelButton: {fileID: 698464457}
+  okButton: {fileID: 718791013}
+  title: {fileID: 349352516}
+  description: {fileID: 806429563}
 --- !u!1 &1227070899
 GameObject:
   m_ObjectHideFlags: 0
@@ -7301,7 +7317,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 558.2422, y: -81.84431}
+  m_AnchoredPosition: {x: 537.8645, y: -81.84431}
   m_SizeDelta: {x: 730.72, y: 23.68862}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1317996365
@@ -9093,7 +9109,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1030.5511, y: -42.5}
+  m_AnchoredPosition: {x: 582.3307, y: -40}
   m_SizeDelta: {x: 160, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1557946032
@@ -9226,7 +9242,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1210.5511, y: -42.5}
+  m_AnchoredPosition: {x: 762.3307, y: -40}
   m_SizeDelta: {x: 160, y: 70}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1576702384
@@ -9357,7 +9373,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 558.2422, y: -144.02563}
+  m_AnchoredPosition: {x: 537.8645, y: -144.02563}
   m_SizeDelta: {x: 865.12, y: 20.674055}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1603773842
@@ -12468,7 +12484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuScreen
   connectivityIndicator: {fileID: 1915204470}
   noConnectedDialog: {fileID: 1933008429}
-  bluetoohDialog: {fileID: 1225840936}
+  bluetoothDialogObject: {fileID: 1225840936}
   flowController: {fileID: 864695599}
 --- !u!1 &2065890666
 GameObject:

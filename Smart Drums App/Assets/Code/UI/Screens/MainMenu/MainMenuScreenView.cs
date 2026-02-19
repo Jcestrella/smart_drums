@@ -4,22 +4,24 @@ public class MainMenuScreen : UIScreen
 {
     [SerializeField] private GameObject connectivityIndicator;
     [SerializeField] private GameObject noConnectedDialog;
-    [SerializeField] private GameObject bluetoohDialog;
+    [SerializeField] private GameObject bluetoothDialogObject;
     [SerializeField] private UIFlowController flowController;
+    private BluetoothDialog _bluetoothDialog;
 
-    public override void Show()
-    {
+    public override void Show(){
         ScreenOrientationHelper.AllowAll();
         gameObject.SetActive(true);
-        
     }
 
     public override void Hide(){
         gameObject.SetActive(false);
     }
-    
-    void OnEnable()
-    {
+
+    void Start(){
+        _bluetoothDialog=bluetoothDialogObject.GetComponent<BluetoothDialog>();
+    }
+
+    void OnEnable(){
         if (MidiDeviceManager.Instance == null) return;
 
         MidiDeviceManager.Instance.OnDeviceConnected += HandleConnected;
@@ -28,8 +30,7 @@ public class MainMenuScreen : UIScreen
         Refresh();
     }
 
-    void OnDisable()
-    {
+    void OnDisable(){
         if (MidiDeviceManager.Instance == null) return;
 
         MidiDeviceManager.Instance.OnDeviceConnected -= HandleConnected;
@@ -64,22 +65,30 @@ public class MainMenuScreen : UIScreen
     }
 
     public void BluetoothPressed(){
-    #if UNITY_EDITOR||UNITY_ANDROID
-        bluetoohDialog.SetActive(true); 
+#if UNITY_EDITOR || UNITY_ANDROID
+        if (MidiDeviceManager.Instance.IsDeviceConnected){
+            //Just show the dialog.
+        }else{
+            _bluetoothDialog.Reset();
+            MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
+        }
+        _bluetoothDialog.Show();
     #endif
-        MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
-    }
-
-    void HandleDeviceConnected(string name){
-        bluetoohDialog.SetActive(false);
     }
 
     public void OnNoConnectedDialogOkClicked(){
         noConnectedDialog.SetActive(false);
     }
-
+    void HandleDeviceConnected(string name)
+    {
+        _bluetoothDialog?.SetDeviceName(name);
+    }
     public void OnBluetoothDialogCancelClicked(){
-        bluetoohDialog.SetActive(false);
+        _bluetoothDialog.Hide();
+        MidiBluethoothDevicesManager.Instance.OnClickCancelBluetoothScan();
+    }
+    public void OnBluetoothDialogOkClicked(){
+        _bluetoothDialog.Hide();
     }
 
 }

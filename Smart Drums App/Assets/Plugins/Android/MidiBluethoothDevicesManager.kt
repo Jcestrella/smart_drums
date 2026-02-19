@@ -22,8 +22,19 @@ class MidiBluethoothDevicesManager(private val context: Context) {
     private val MIDI_SERVICE_UUID_STR="03B80E5A-EDE8-4B33-A751-6CE34EC4C700"
     private val foundDevices = mutableSetOf<String>()
     private var connected = false
+    private var currentScanCallback: ScanCallback? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var timeoutRunnable: Runnable? = null
 
-    fun startBluetoothScanAndConnect() {
+    fun startBluetoothScanAndConnect(){
+        val scanner = adapter?.bluetoothLeScanner
+        if (adapter == null || !adapter.isEnabled || scanner == null) {
+            Log.e("MIDI", "Bluetooth adapter not available or disabled")
+            UnityPlayer.UnitySendMessage("UIFlowController", "OnBluetoothMidiError", "Bluetooth Disabled")
+            return
+        }
+
+        stopScanning();
         foundDevices.clear()
         connected = false
         Log.d("MIDI", "Scanning")
@@ -32,7 +43,7 @@ class MidiBluethoothDevicesManager(private val context: Context) {
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build()
 
-        val scanCallback = object : ScanCallback() {
+        currentScanCallback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 if (connected) return
 
@@ -60,11 +71,11 @@ class MidiBluethoothDevicesManager(private val context: Context) {
                     Log.d("MIDI", ">>> Connected UUID MIDI: $name")
                     Connect(device, this)
                 } 
-                /*
-                else if (name.contains("V31", ignoreCase = true)) {
-                    Log.d("MIDI", ">>> Connected by name: $name")
-                    Connect(device, this)
-                }*/
+                //Code to be added if we need to filter by name
+                //else if (name.contains("V31", ignoreCase = true)) {
+                //    Log.d("MIDI", ">>> Connected by name: $name")
+                //    Connect(device, this)
+                //}
             }
 
             override fun onScanFailed(errorCode: Int) {
@@ -72,15 +83,16 @@ class MidiBluethoothDevicesManager(private val context: Context) {
             }
         }
 
-        scanner.startScan(null, settings, scanCallback)
-
-        // Timeout
-        Handler(Looper.getMainLooper()).postDelayed({
+        timeoutRunnable = Runnable {
             if (!connected) {
-                scanner.stopScan(scanCallback)
-                Log.d("MIDI", "--- Scanning failed ---")
+                Log.d("MIDI","Scanning failed by timeout.")
+                stopScanning()
+                com.unity3d.player.UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiError","Scanning failed by timeout.")
             }
-        }, 12000)
+        }
+
+        scanner.startScan(null, settings, currentScanCallback)
+        handler.postDelayed(timeoutRunnable!!,12000)
     }
 
     private fun Connect(device: android.bluetooth.BluetoothDevice, callback: ScanCallback) {
@@ -91,13 +103,25 @@ class MidiBluethoothDevicesManager(private val context: Context) {
             if (midiDevice != null) {
                 Log.d("MIDI", "Connected to: ${device.name}")
                 activeMidiDevice = midiDevice
-                UnityPlayer.UnitySendMessage("MidiBluethoothDevicesManager","OnMidiConnected",device.name?:"Unknown")
+                UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiConnected",device.name?:"Unknown")
             } else {
                 Log.e("MIDI", "Connection failed.")
                 connected = false
-                UnityPlayer.UnitySendMessage("MidiBluethoothDevicesManager","OnMidiError","Failed to open device")
+                UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiError","Failed to open device")
             }
         }, Handler(Looper.getMainLooper()))
+    }
+
+    fun stopScanning(){
+        currentScanCallback?.let{
+            scanner.stopScan(it)
+            currentScanCallback=null
+        }
+        timeoutRunnable?.let {
+            handler.removeCallbacks(it)
+            timeoutRunnable = null
+        }
+        Log.d("MIDI","Scan interrupted/stopped manually.")
     }
 
     fun disconnect() {

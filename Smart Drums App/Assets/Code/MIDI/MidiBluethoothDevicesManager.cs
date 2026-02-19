@@ -9,8 +9,9 @@ public class MidiBluethoothDevicesManager : MonoBehaviour{
     [DllImport("__Internal")] private static extern void InitMIDISystem();
     [DllImport("__Internal")] private static extern void OpenBluetoothPairing();
 #elif UNITY_ANDROID && !UNITY_EDITOR
-    private AndroidJavaObject midiBridge;
+    private AndroidJavaObject _midiBridge;
 #endif
+    public string DeviceConnectedName;
 
     // MIDI device events
     public event Action<string> OnDeviceConnected;
@@ -45,39 +46,48 @@ public class MidiBluethoothDevicesManager : MonoBehaviour{
     }
 
     public void OnClickConnectBluetooth(){
-#if UNITY_IOS && !UNITY_EDITOR
+        #if UNITY_IOS && !UNITY_EDITOR
         OpenBluetoothPairing();
-#elif UNITY_ANDROID && !UNITY_EDITOR
+        #elif UNITY_ANDROID && !UNITY_EDITOR
         using (AndroidJavaClass unityPlayer=new AndroidJavaClass("com.unity3d.player.UnityPlayer")){
             AndroidJavaObject currentActivity=unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
-            AndroidJavaObject midiBridge=new AndroidJavaObject("com.roland.smartdrumsapp.MidiBluethoothDevicesManager",currentActivity);
-            midiBridge.Call("startBluetoothScanAndConnect");
+            AndroidJavaObject _midiBridge=new AndroidJavaObject("com.roland.smartdrumsapp.MidiBluethoothDevicesManager",currentActivity);
+            _midiBridge.Call("startBluetoothScanAndConnect");
         }
-#else
+        #else
         Debug.Log("MIDI pairing currently works on IOS and Android.");
         #endif
     }
 
-    public void OnMidiConnected(string deviceName){
+    public void OnClickCancelBluetoothScan(){
+#if UNITY_ANDROID && !UNITY_EDITOR                               
+        if (_midiBridge!=null){
+            _midiBridge.Call("stopScanning");
+        }
+#endif
+    }
+
+    public void OnBluetoothMidiConnected(string deviceName){
+        this.DeviceConnectedName=deviceName;
         Debug.Log("C# Notification: Successfully connected to "+deviceName);
         OnDeviceConnected?.Invoke(deviceName);
     }
 
-    public void OnMidiError(string errorMessage){
+    public void OnBluetoothMidiError(string errorMessage){
         Debug.LogError("MIDI connection Error -> "+errorMessage);
         OnDeviceConnectionFailed?.Invoke();
     }
 
     void OnApplicationQuit(){
-        #if UNITY_ANDROID && !UNITY_EDITOR
-        midiBridge?.Call("disconnect");
+        #if UNITY_ANDROID&&!UNITY_EDITOR
+        _midiBridge?.Call("disconnect");
         #endif
     }
 
     void OnApplicationPause(bool pauseStatus){
         #if UNITY_ANDROID&&!UNITY_EDITOR
         if(pauseStatus){
-            midiBridge?.Call("disconnect");
+            _midiBridge?.Call("disconnect");
         }
         #endif
     }
