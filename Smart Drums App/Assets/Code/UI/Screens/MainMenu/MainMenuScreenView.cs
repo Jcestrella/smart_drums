@@ -40,13 +40,13 @@ public class MainMenuScreen : UIScreen
 
     void Refresh()
     {
-        if (MidiDeviceManager.Instance.IsDeviceConnected)
-            HandleConnected();
-        else
-            HandleDisconnected();
+        connectivityIndicator.SetActive(
+            MidiDeviceManager.Instance != null &&
+            MidiDeviceManager.Instance.IsDeviceConnected
+        );
     }
 
-    void HandleConnected()
+    void HandleConnected(string deviceName)
     {
         connectivityIndicator.SetActive(true);
     }

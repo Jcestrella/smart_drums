@@ -113,6 +113,12 @@ public class DrumKitView : MonoBehaviour
             }
         }
     }
+
+    public void SetAllMapped()
+    {
+        foreach (var piece in _pieces.Values)
+            piece.SetMapped();
+    }
     
     public void SetInteractable(bool value)
     {

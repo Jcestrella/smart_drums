@@ -3,7 +3,7 @@ using UnityEngine;
 public enum DrumPadType
 {
     HiHat,
-    HiHatController,
+    HiHatClosed,
     Crash,
     Ride,
     Snare,

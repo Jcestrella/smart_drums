@@ -32,7 +32,6 @@ public class WorkoutScreen : UIScreen{
         
         gameObject.SetActive(true);
         
-        DrumMappingRepository.Load();
         drumKitView.Build(defaultLayout);
         drumKitView.SetInteractable(false);
         drumKitView.ApplyMappings();
@@ -148,7 +147,7 @@ public class WorkoutScreen : UIScreen{
         if (pausedDialog.activeInHierarchy || workoutCompleted.activeInHierarchy)
             return;
 
-        if (!DrumMappingRepository.TryGetPadByNote(note, out var pad))
+        if (!DrumNoteResolver.TryResolve(note, out var pad))
             return;
         
         drumKitView.WorkoutHit(pad);
@@ -161,6 +160,6 @@ public class WorkoutScreen : UIScreen{
     
     bool IsLeftPad(DrumPadType pad)
     {
-        return pad is DrumPadType.Snare or DrumPadType.HiHat or DrumPadType.HiHatController;
+        return pad is DrumPadType.Snare or DrumPadType.HiHat or DrumPadType.HiHatClosed;
     }
 }
