@@ -12,7 +12,7 @@ public class MidiDeviceManager : MonoBehaviour
     public event Action<int, int> OnNoteOn;
     
     // MIDI device events
-    public event Action OnDeviceConnected;
+    public event Action<string> OnDeviceConnected;
     public event Action OnDeviceDisconnected;
 
     public bool IsDeviceConnected { get; private set; }
@@ -47,8 +47,15 @@ public class MidiDeviceManager : MonoBehaviour
         TryInitAndroidMidi();
         RefreshPorts();
 
-        // estado inicial
-        IsDeviceConnected = _probe.PortCount > 0;
+        bool connectedNow = _probe.PortCount > 0;
+        IsDeviceConnected = connectedNow;
+
+        if (connectedNow)
+        {
+            string deviceName = GetPrimaryDeviceName();
+            Debug.Log("Initial device detected: " + deviceName);
+            OnDeviceConnected?.Invoke(deviceName);
+        }
     }
 
     void Update()
@@ -56,29 +63,31 @@ public class MidiDeviceManager : MonoBehaviour
         int currentPortCount = _probe.PortCount;
         bool connectedNow = currentPortCount > 0;
 
-        // CONNECTED / DISCONNECTED
+        // Detect change
         if (connectedNow != IsDeviceConnected)
         {
             IsDeviceConnected = connectedNow;
 
-            if (IsDeviceConnected)
-                OnDeviceConnected?.Invoke();
-            else
-                OnDeviceDisconnected?.Invoke();
-        }
-
-        // Plug / unplug
-        if (_ports.Count != currentPortCount)
-        {
+            // Always refresh ports first
             RefreshPorts();
+
+            if (IsDeviceConnected)
+            {
+                // Get first valid port name
+                string deviceName = GetPrimaryDeviceName();
+                OnDeviceConnected?.Invoke(deviceName);
+            }
+            else
+            {
+                OnDeviceDisconnected?.Invoke();
+            }
         }
 
         // Polling Midi
-        if (!useCallback)
-        {
-            foreach (var p in _ports)
-                PollPort(p.device, p.name);
-        }
+        if (useCallback) return;
+        
+        foreach (var p in _ports)
+            PollPort(p.device, p.name);
     }
 
     #endregion
@@ -180,6 +189,17 @@ public class MidiDeviceManager : MonoBehaviour
             p.device?.Dispose();
 
         _ports.Clear();
+    }
+    
+    private string GetPrimaryDeviceName()
+    {
+        foreach (var p in _ports)
+        {
+            if (!string.IsNullOrEmpty(p.name))
+                return p.name;
+        }
+
+        return "Unknown Device";
     }
 
     #endregion

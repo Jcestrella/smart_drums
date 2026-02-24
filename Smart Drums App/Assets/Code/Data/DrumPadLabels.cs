@@ -5,7 +5,7 @@ public static class DrumPadLabels
         return pad switch
         {
             DrumPadType.HiHat => "HH",
-            DrumPadType.HiHatController => "HHC",
+            DrumPadType.HiHatClosed => "HHC",
             DrumPadType.Crash => "CR",
             DrumPadType.Ride => "RD",
             DrumPadType.Snare => "SNR",
