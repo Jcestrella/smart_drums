@@ -134,12 +134,20 @@ public class WorkoutScreen : UIScreen{
     {
         if (MidiDeviceManager.Instance != null)
             MidiDeviceManager.Instance.OnNoteOn += OnMidiNote;
+        if (MidiDeviceManager.Instance){
+            MidiDeviceManager.Instance.OnDeviceConnected+=HandleConnected;
+            MidiDeviceManager.Instance.OnDeviceDisconnected+=HandleDisconnected;
+        }   
     }
 
     void OnDisable()
     {
         if (MidiDeviceManager.Instance != null)
             MidiDeviceManager.Instance.OnNoteOn -= OnMidiNote;
+        if (MidiDeviceManager.Instance){
+            MidiDeviceManager.Instance.OnDeviceConnected-=HandleConnected;
+            MidiDeviceManager.Instance.OnDeviceDisconnected-=HandleDisconnected;
+        }
     }
 
     void OnMidiNote(int note, int velocity)
@@ -157,7 +165,17 @@ public class WorkoutScreen : UIScreen{
         else
             rightMeter.RegisterHit(velocity);
     }
-    
+
+    void HandleConnected(){
+        if (pausedDialog.activeInHierarchy && !workoutCompleted.activeInHierarchy){
+            pausedDialog.SetActive(false);
+        }
+    }
+
+    void HandleDisconnected(){
+        PauseWorkout();
+    }
+
     bool IsLeftPad(DrumPadType pad)
     {
         return pad is DrumPadType.Snare or DrumPadType.HiHat or DrumPadType.HiHatClosed;

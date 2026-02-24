@@ -73,6 +73,11 @@ public class MidiBluethoothDevicesManager : MonoBehaviour{
         OnDeviceConnected?.Invoke(deviceName);
     }
 
+    public void OnBluetoothMidiDisconnected(string deviceName){
+        Debug.LogError("MIDI disconnected "+deviceName);
+        OnDeviceDisconnected?.Invoke();
+    }
+
     public void OnBluetoothMidiError(string errorMessage){
         Debug.LogError("MIDI connection Error -> "+errorMessage);
         OnDeviceConnectionFailed?.Invoke();
