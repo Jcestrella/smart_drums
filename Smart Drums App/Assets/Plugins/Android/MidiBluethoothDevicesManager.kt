@@ -18,6 +18,7 @@ class MidiBluethoothDevicesManager(private val context: Context) {
     private val adapter = bluetoothManager.adapter
     private val scanner = adapter.bluetoothLeScanner
     private var activeMidiDevice: MidiDevice? = null
+    private var connectedDeviceName: String="UnknownDevice"
 
     private val MIDI_SERVICE_UUID_STR="03B80E5A-EDE8-4B33-A751-6CE34EC4C700"
     private val foundDevices = mutableSetOf<String>()
@@ -95,21 +96,39 @@ class MidiBluethoothDevicesManager(private val context: Context) {
         handler.postDelayed(timeoutRunnable!!,12000)
     }
 
+    private val deviceCallback=object:MidiManager.DeviceCallback() {
+        override fun onDeviceRemoved(deviceInfo: android.media.midi.MidiDeviceInfo) {
+            super.onDeviceRemoved(deviceInfo)
+            val name=deviceInfo.properties.getString(android.media.midi.MidiDeviceInfo.PROPERTY_NAME)
+            if (activeMidiDevice!=null&&name==connectedDeviceName) {
+                Log.d("MIDI", "Device disconnected: $name")
+                activeMidiDevice?.close()
+                activeMidiDevice = null
+                connected = false
+                UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiDisconnected",name?:"Unknown")
+            }
+        }
+    }
+    init{
+        midiManager.registerDeviceCallback(deviceCallback,handler)
+    }
+
     private fun Connect(device: android.bluetooth.BluetoothDevice, callback: ScanCallback) {
         connected = true
         scanner.stopScan(callback)
         
         midiManager.openBluetoothDevice(device, { midiDevice ->
             if (midiDevice != null) {
-                Log.d("MIDI", "Connected to: ${device.name}")
+                connectedDeviceName=device.name?:"UnknownDevice" 
                 activeMidiDevice = midiDevice
-                UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiConnected",device.name?:"Unknown")
+                Log.d("MIDI", "Connected to: $connectedDeviceName")
+                UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiConnected",connectedDeviceName)
             } else {
                 Log.e("MIDI", "Connection failed.")
                 connected = false
                 UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiError","Failed to open device")
             }
-        }, Handler(Looper.getMainLooper()))
+        },handler)
     }
 
     fun stopScanning(){
@@ -124,10 +143,16 @@ class MidiBluethoothDevicesManager(private val context: Context) {
         Log.d("MIDI","Scan interrupted/stopped manually.")
     }
 
-    fun disconnect() {
+    fun onDestroy() {
+        midiManager.unregisterDeviceCallback(deviceCallback)
+        disconnect()
+    }
+
+    fun disconnect(){
         activeMidiDevice?.close()
         activeMidiDevice = null
         connected = false
         Log.d("MIDI", "Connection closed.")
+        UnityPlayer.UnitySendMessage("UIFlowController","OnBluetoothMidiDisconnected",connectedDeviceName)
     }
 }
