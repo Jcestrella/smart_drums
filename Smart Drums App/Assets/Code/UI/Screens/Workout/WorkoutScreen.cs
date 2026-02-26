@@ -11,9 +11,14 @@ public class WorkoutScreen : UIScreen{
     [SerializeField] private GameObject drumArea;
     [SerializeField] private GameObject hitMeters;
     [SerializeField] private GameObject topBar;
+    [SerializeField] private GameObject bluetoothDialogObject;
     [SerializeField] private GameObject pausedDialog;
+    [SerializeField] private GameObject pausedDialogResumeButton;
+    [SerializeField] private GameObject pausedDialogBluetoothButton;
+    [SerializeField] private GameObject pausedDialogDescription;
     [SerializeField] private GameObject workoutCompleted;
-    
+    private BluetoothDialog _bluetoothDialog;
+
     [Header("Meters")]
     [SerializeField] private HitMeter leftMeter;
     [SerializeField] private HitMeter rightMeter;
@@ -61,6 +66,9 @@ public class WorkoutScreen : UIScreen{
 
         //Pause if screen is touched.
         if (Pointer.current != null && Pointer.current.press.wasPressedThisFrame){
+            pausedDialogDescription.SetActive(false);
+            pausedDialogResumeButton.SetActive(true);
+            pausedDialogBluetoothButton.SetActive(false);
             PauseWorkout();
             return;
         }
@@ -96,6 +104,27 @@ public class WorkoutScreen : UIScreen{
         flowController.ShowMainMenu();
     }
 
+    public void OnPausedDialogBluetoothClicked(){
+    #if UNITY_IOS
+        MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
+    #elif UNITY_EDITOR || UNITY_ANDROID
+        if (MidiDeviceManager.Instance.IsDeviceConnected){
+            //Just show the dialog.
+        }else{
+            _bluetoothDialog.Reset();
+            MidiBluethoothDevicesManager.Instance.OnClickConnectBluetooth();
+        }
+        _bluetoothDialog.Show();
+    #endif
+    }
+    public void OnBluetoothDialogCancelClicked(){
+        _bluetoothDialog.Hide();
+        MidiBluethoothDevicesManager.Instance.OnClickCancelBluetoothScan();
+    }
+    public void OnBluetoothDialogOkClicked(){
+        _bluetoothDialog.Hide();
+    }
+
     void PlaySong()
     {
         _song = Resources.Load<AudioClip>(HardcodedSongPath);
@@ -129,7 +158,9 @@ public class WorkoutScreen : UIScreen{
         workoutCompleted.SetActive(true);
         topBar.SetActive(false);
     }
-
+    void Start(){
+        _bluetoothDialog = bluetoothDialogObject.GetComponent<BluetoothDialog>();
+    }
     void OnEnable()
     {
         if (MidiDeviceManager.Instance != null)
@@ -166,13 +197,19 @@ public class WorkoutScreen : UIScreen{
             rightMeter.RegisterHit(velocity);
     }
 
-    void HandleConnected(){
+    void HandleConnected(string deviceName){
         if (pausedDialog.activeInHierarchy && !workoutCompleted.activeInHierarchy){
-            pausedDialog.SetActive(false);
+            _bluetoothDialog?.SetDeviceName(deviceName);
+            pausedDialogResumeButton.SetActive(true);
+            pausedDialogDescription.SetActive(false);
+            pausedDialogBluetoothButton.SetActive(false);
         }
     }
 
     void HandleDisconnected(){
+        pausedDialogDescription.SetActive(true);
+        pausedDialogResumeButton.SetActive(false);
+        pausedDialogBluetoothButton?.SetActive(true);
         PauseWorkout();
     }
 
