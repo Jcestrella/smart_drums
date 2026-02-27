@@ -31,8 +31,14 @@ public class BluetoothDialog : MonoBehaviour{
     void Start(){
         this.Reset();
     }
-    void Update()
+    public void OnCancelPressed()
     {
-        
+        Hide();
+        MidiBluethoothDevicesManager.Instance.OnClickCancelBluetoothScan();
+    }
+    
+    public void OnOkPressed()
+    {
+        Hide();
     }
 }
