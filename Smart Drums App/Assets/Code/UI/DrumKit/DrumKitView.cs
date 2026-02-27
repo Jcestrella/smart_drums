@@ -126,6 +126,14 @@ public class DrumKitView : MonoBehaviour
             piece.SetInteractable(value);
     }
 
+    public Transform GetPadTransform(DrumPadType padType)
+    {
+        if (_pieces.TryGetValue(padType, out var piece))
+            return piece.transform;
+
+        return null;
+    }
+
     #region Workout
     public void WorkoutHit(DrumPadType padType)
     {
